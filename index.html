@@ -466,28 +466,35 @@
 
                 <div>
                   <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Jenis Presensi</label>
+                  <!-- Banner Status Presensi Hari Ini -->
+                  <div id="today-attendance-status-banner" class="mb-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center justify-between gap-2">
+                    <span>Memeriksa status presensi hari ini...</span>
+                  </div>
                   <div class="grid grid-cols-3 gap-2">
-                    <label class="cursor-pointer">
-                      <input type="radio" name="attendance-type" value="Masuk Magang" checked class="peer sr-only" />
-                      <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 text-center transition">
+                    <label id="label-type-masuk" class="cursor-pointer">
+                      <input type="radio" id="radio-type-masuk" name="attendance-type" value="Masuk Magang" checked onchange="updateAttendanceFormLockState()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-disabled:opacity-45 peer-disabled:bg-slate-100 peer-disabled:cursor-not-allowed text-center transition">
                         <i data-lucide="log-in" class="w-4 h-4 text-emerald-600 mx-auto mb-1"></i>
-                        <span class="text-[11px] font-bold text-slate-800">Masuk</span>
+                        <span class="text-[11px] font-bold text-slate-800 block">Masuk</span>
+                        <span id="badge-type-masuk" class="text-[10px] font-semibold text-slate-500">Tersedia</span>
                       </div>
                     </label>
 
-                    <label class="cursor-pointer">
-                      <input type="radio" name="attendance-type" value="Pulang Magang" class="peer sr-only" />
-                      <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 text-center transition">
+                    <label id="label-type-pulang" class="cursor-pointer">
+                      <input type="radio" id="radio-type-pulang" name="attendance-type" value="Pulang Magang" onchange="updateAttendanceFormLockState()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-disabled:opacity-45 peer-disabled:bg-slate-100 peer-disabled:cursor-not-allowed text-center transition">
                         <i data-lucide="log-out" class="w-4 h-4 text-blue-600 mx-auto mb-1"></i>
-                        <span class="text-[11px] font-bold text-slate-800">Pulang</span>
+                        <span class="text-[11px] font-bold text-slate-800 block">Pulang</span>
+                        <span id="badge-type-pulang" class="text-[10px] font-semibold text-slate-500">Tersedia</span>
                       </div>
                     </label>
 
-                    <label class="cursor-pointer">
-                      <input type="radio" name="attendance-type" value="Izin / Sakit" class="peer sr-only" />
-                      <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-amber-600 peer-checked:bg-amber-50 text-center transition">
+                    <label id="label-type-izin" class="cursor-pointer">
+                      <input type="radio" id="radio-type-izin" name="attendance-type" value="Izin / Sakit" onchange="updateAttendanceFormLockState()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-amber-600 peer-checked:bg-amber-50 peer-disabled:opacity-45 peer-disabled:bg-slate-100 peer-disabled:cursor-not-allowed text-center transition">
                         <i data-lucide="file-heart" class="w-4 h-4 text-amber-600 mx-auto mb-1"></i>
-                        <span class="text-[11px] font-bold text-slate-800">Izin/Sakit</span>
+                        <span class="text-[11px] font-bold text-slate-800 block">Izin/Sakit</span>
+                        <span id="badge-type-izin" class="text-[10px] font-semibold text-slate-500">Opsional</span>
                       </div>
                     </label>
                   </div>
@@ -495,8 +502,8 @@
 
                 <div>
                   <label for="attendance-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Jurnal Kegiatan / Keterangan</label>
-                  <textarea id="attendance-notes" rows="3" required placeholder="Contoh: Melakukan instalasi jaringan LAN dan membantu administrasi harian..."
-                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"></textarea>
+                  <textarea id="attendance-notes" rows="3" required placeholder="Contoh: Instalasi jaringan LAN & konfigurasi router Mikrotik..."
+                    class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
 
                 <div id="photo-status-indicator" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
@@ -512,16 +519,14 @@
             </div>
           </div>
 
-          <!-- Riwayat Presensi Saya -->
+          <!-- Riwayat Presensi Pribadi Siswa -->
           <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <i data-lucide="history" class="w-4 h-4 text-blue-600"></i> Riwayat Kehadiran Saya
-                </h3>
-                <p class="text-xs text-slate-500">Catatan presensi yang sudah terkirim ke database sekolah</p>
+                <h3 class="font-bold text-slate-900 text-base">Riwayat Kehadiran Saya</h3>
+                <p class="text-xs text-slate-500">Catatan presensi yang telah tersimpan & tersinkron ke Google Sheets</p>
               </div>
-              <span id="student-history-count" class="text-xs font-bold px-3 py-1 rounded-xl bg-blue-50 text-blue-700 border border-blue-200">0 Catatan</span>
+              <span id="student-history-count" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0 Catatan</span>
             </div>
 
             <div class="overflow-x-auto">
@@ -529,13 +534,13 @@
                 <thead>
                   <tr class="bg-slate-50 border-y border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <th class="py-3 px-3">Tanggal & Jam</th>
-                    <th class="py-3 px-3">Jenis Presensi</th>
-                    <th class="py-3 px-3">Jurnal / Keterangan</th>
-                    <th class="py-3 px-3">Lokasi GPS</th>
+                    <th class="py-3 px-3">Jenis</th>
+                    <th class="py-3 px-3">Jurnal Kegiatan</th>
+                    <th class="py-3 px-3">Koordinat</th>
                     <th class="py-3 px-3 text-center">Bukti Selfie</th>
                   </tr>
                 </thead>
-                <tbody id="student-history-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                <tbody id="student-history-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
               </table>
             </div>
           </div>
@@ -543,76 +548,68 @@
 
         <!-- ==================== SUB-VIEW ADMIN 1: DASHBOARD & REKAP PRESENSI ==================== -->
         <div id="admin-section-rekap" class="hidden space-y-6">
-          <!-- Top Stats Cards -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <i data-lucide="users" class="w-6 h-6"></i>
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Siswa</span>
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                  <i data-lucide="users" class="w-4 h-4"></i>
+                </div>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-500">Total Siswa Magang</p>
-                <h3 id="stat-total-students" class="text-2xl font-extrabold text-slate-900">0</h3>
-              </div>
+              <div id="stat-total-students" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+              <p class="text-[11px] text-slate-400 mt-1">Peserta PKL aktif</p>
             </div>
 
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <i data-lucide="user-check" class="w-6 h-6"></i>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Hadir Hari Ini</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                  <i data-lucide="user-check" class="w-4 h-4"></i>
+                </div>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-500">Hadir Hari Ini</p>
-                <h3 id="stat-present-today" class="text-2xl font-extrabold text-emerald-600">0</h3>
-              </div>
+              <div id="stat-present-today" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">0</div>
+              <p class="text-[11px] text-slate-400 mt-1">Tercatat masuk/pulang</p>
             </div>
 
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                <i data-lucide="file-heart" class="w-6 h-6"></i>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Izin / Sakit</span>
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                  <i data-lucide="file-heart" class="w-4 h-4"></i>
+                </div>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-500">Izin / Sakit Hari Ini</p>
-                <h3 id="stat-permit-today" class="text-2xl font-extrabold text-amber-600">0</h3>
-              </div>
+              <div id="stat-permit-today" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</div>
+              <p class="text-[11px] text-slate-400 mt-1">Keterangan hari ini</p>
             </div>
 
-            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                <i data-lucide="user-x" class="w-6 h-6"></i>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Belum Absen</span>
+                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                  <i data-lucide="user-x" class="w-4 h-4"></i>
+                </div>
               </div>
-              <div>
-                <p class="text-xs font-semibold text-slate-500">Belum Presensi</p>
-                <h3 id="stat-absent-today" class="text-2xl font-extrabold text-rose-600">0</h3>
-              </div>
+              <div id="stat-absent-today" class="text-2xl sm:text-3xl font-extrabold text-rose-600">0</div>
+              <p class="text-[11px] text-slate-400 mt-1">Belum kirim laporan</p>
             </div>
           </div>
 
-          <!-- Filter & Rekap Card -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-5">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 no-print">
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 flex-1">
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Tanggal</label>
-                  <input type="date" id="filter-date" onchange="renderAdminAttendanceTable()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Kelas</label>
-                  <select id="filter-class" onchange="renderAdminAttendanceTable()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Semua Kelas</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Jenis Presensi</label>
-                  <select id="filter-status" onchange="renderAdminAttendanceTable()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option value="">Semua Status</option>
-                    <option value="Masuk Magang">Masuk Magang</option>
-                    <option value="Pulang Magang">Pulang Magang</option>
-                    <option value="Izin / Sakit">Izin / Sakit</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Cari Nama / NISN / DUDI</label>
-                  <input type="text" id="filter-search" oninput="renderAdminAttendanceTable()" placeholder="Ketik kata kunci..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                </div>
+          <!-- Filter & Export Toolbar + Area Cetak -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-xs space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 flex-1">
+                <input type="date" id="filter-date" onchange="renderAdminAttendanceTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <select id="filter-class" onchange="renderAdminAttendanceTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">Semua Kelas</option>
+                </select>
+                <select id="filter-status" onchange="renderAdminAttendanceTable()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="">Semua Status</option>
+                  <option value="Masuk Magang">Masuk Magang</option>
+                  <option value="Pulang Magang">Pulang Magang</option>
+                  <option value="Izin / Sakit">Izin / Sakit</option>
+                </select>
+                <input type="text" id="filter-search" oninput="renderAdminAttendanceTable()" placeholder="Cari Nama / NISN / DUDI..." class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
@@ -878,16 +875,16 @@
                   <input type="text" id="setting-principal-name" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">NIP Kepala Sekolah</label>
-                  <input type="text" id="setting-principal-nip" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
+                  <label class="block text-xs font-bold text-slate-600 mb-1">NIP / NIY Kepala Sekolah (Opsional)</label>
+                  <input type="text" id="setting-principal-nip" placeholder="Kosongkan jika tidak ada, atau isi NIP / NIY" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-600 mb-1">Nama Koordinator PKL</label>
                   <input type="text" id="setting-coordinator-name" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">NIP Koordinator PKL</label>
-                  <input type="text" id="setting-coordinator-nip" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
+                  <label class="block text-xs font-bold text-slate-600 mb-1">NIP / NIY Koordinator PKL (Opsional)</label>
+                  <input type="text" id="setting-coordinator-nip" placeholder="Kosongkan jika tidak ada, atau isi NIP / NIY" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold" />
                 </div>
               </div>
 
@@ -1144,9 +1141,9 @@
       document.getElementById('sidebar-school-name').title = s.schoolName;
       document.getElementById('print-school-name').textContent = s.schoolName;
       document.getElementById('print-principal-name').textContent = s.principalName;
-      document.getElementById('print-principal-nip').textContent = s.principalNip;
+      document.getElementById('print-principal-nip').textContent = s.principalNip || '';
       document.getElementById('print-coordinator-name').textContent = s.coordinatorName;
-      document.getElementById('print-coordinator-nip').textContent = s.coordinatorNip;
+      document.getElementById('print-coordinator-nip').textContent = s.coordinatorNip || '';
 
       document.getElementById('setting-admin-username').value = s.adminUser;
       document.getElementById('setting-gas-url').value = s.gasUrl || '';
@@ -1154,9 +1151,9 @@
       document.getElementById('setting-school-name').value = s.schoolName;
       document.getElementById('setting-school-city').value = s.schoolCity;
       document.getElementById('setting-principal-name').value = s.principalName;
-      document.getElementById('setting-principal-nip').value = s.principalNip;
+      document.getElementById('setting-principal-nip').value = s.principalNip || '';
       document.getElementById('setting-coordinator-name').value = s.coordinatorName;
-      document.getElementById('setting-coordinator-nip').value = s.coordinatorNip;
+      document.getElementById('setting-coordinator-nip').value = s.coordinatorNip || '';
 
       renderSchoolLogoEverywhere();
     }
@@ -1380,9 +1377,9 @@
             if (res.settings.logoUrl !== undefined) appState.settings.logoUrl = res.settings.logoUrl;
             if (res.settings.schoolName) appState.settings.schoolName = res.settings.schoolName;
             if (res.settings.principalName) appState.settings.principalName = res.settings.principalName;
-            if (res.settings.principalNip) appState.settings.principalNip = res.settings.principalNip;
+            if (res.settings.principalNip !== undefined) appState.settings.principalNip = res.settings.principalNip;
             if (res.settings.coordinatorName) appState.settings.coordinatorName = res.settings.coordinatorName;
-            if (res.settings.coordinatorNip) appState.settings.coordinatorNip = res.settings.coordinatorNip;
+            if (res.settings.coordinatorNip !== undefined) appState.settings.coordinatorNip = res.settings.coordinatorNip;
           }
 
           saveToLocalStorage();
@@ -1395,6 +1392,7 @@
             const updatedMe = appState.students.find(s => s.nisn === appState.session.nisn);
             if (updatedMe) populateStudentProfile(updatedMe);
             renderStudentHistory(appState.session.nisn);
+            updateAttendanceFormLockState();
           }
 
           if (!silent) showToast('Data berhasil disinkronkan dari Google Spreadsheet!', 'success');
@@ -1528,6 +1526,7 @@
         startCameraStream();
         requestGeolocation();
         renderStudentHistory(studentObj.nisn);
+        updateAttendanceFormLockState();
       } else if (role === 'admin') {
         refreshAdminDashboard();
         navigateSidebarSection('admin-rekap');
@@ -1676,8 +1675,94 @@
     }
 
     // =========================================================================
-    // 5. FITUR SISWA: KAMERA SELFIE REAL-TIME, GPS & SUBMIT
+    // 5. FITUR SISWA: KAMERA SELFIE REAL-TIME, GPS & SUBMIT (1X MASUK & 1X PULANG)
     // =========================================================================
+    function getStudentTodayAttendanceSummary(nisn) {
+      const today = getTodayISO();
+      const todayRecs = appState.attendance.filter(r => String(r.nisn).trim() === String(nisn).trim() && r.tanggal === today);
+      const hasMasuk = todayRecs.some(r => r.status === 'Masuk Magang');
+      const hasPulang = todayRecs.some(r => r.status === 'Pulang Magang');
+      const hasIzin = todayRecs.some(r => r.status === 'Izin / Sakit');
+      return { today, todayRecs, hasMasuk, hasPulang, hasIzin };
+    }
+
+    function updateAttendanceFormLockState() {
+      const nisn = appState.session?.nisn;
+      if (!nisn) return;
+
+      const { hasMasuk, hasPulang, hasIzin } = getStudentTodayAttendanceSummary(nisn);
+      const radioMasuk = document.getElementById('radio-type-masuk');
+      const radioPulang = document.getElementById('radio-type-pulang');
+      const radioIzin = document.getElementById('radio-type-izin');
+      const badgeMasuk = document.getElementById('badge-type-masuk');
+      const badgePulang = document.getElementById('badge-type-pulang');
+      const badgeIzin = document.getElementById('badge-type-izin');
+      const banner = document.getElementById('today-attendance-status-banner');
+      const btnSubmit = document.getElementById('btn-submit-attendance');
+
+      if (!radioMasuk || !radioPulang || !radioIzin) return;
+
+      // 1. Aturan Absen Masuk: Maksimal 1 kali per hari (atau terkunci jika sudah Izin/Sakit)
+      radioMasuk.disabled = hasMasuk || hasIzin;
+      badgeMasuk.textContent = hasMasuk ? 'Sudah Masuk' : (hasIzin ? 'Terkunci' : 'Tersedia');
+      badgeMasuk.className = hasMasuk ? 'text-[10px] font-bold text-emerald-700' : 'text-[10px] font-semibold text-slate-500';
+
+      // 2. Aturan Absen Pulang: Hanya bisa setelah Absen Masuk hari ini & maksimal 1 kali per hari
+      radioPulang.disabled = !hasMasuk || hasPulang || hasIzin;
+      if (hasPulang) {
+        badgePulang.textContent = 'Sudah Pulang';
+        badgePulang.className = 'text-[10px] font-bold text-blue-700';
+      } else if (!hasMasuk) {
+        badgePulang.textContent = 'Wajib Masuk Dulu';
+        badgePulang.className = 'text-[10px] font-semibold text-rose-500';
+      } else {
+        badgePulang.textContent = 'Tersedia';
+        badgePulang.className = 'text-[10px] font-semibold text-slate-500';
+      }
+
+      // 3. Aturan Izin / Sakit: Tidak bisa jika sudah Masuk/Pulang atau sudah Izin hari ini
+      radioIzin.disabled = hasMasuk || hasPulang || hasIzin;
+      badgeIzin.textContent = hasIzin ? 'Sudah Izin' : ((hasMasuk || hasPulang) ? 'Terkunci' : 'Opsional');
+
+      // Otomatis pilih opsi yang masih aktif jika radio terpilih saat ini terkunci
+      const allRadios = [radioMasuk, radioPulang, radioIzin];
+      const currentChecked = allRadios.find(r => r.checked);
+      if (!currentChecked || currentChecked.disabled) {
+        const firstAvailable = allRadios.find(r => !r.disabled);
+        if (firstAvailable) {
+          firstAvailable.checked = true;
+        }
+      }
+
+      // Perbarui tampilan banner & tombol kirim
+      const allLocked = allRadios.every(r => r.disabled);
+      if (allLocked) {
+        banner.className = 'mb-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold flex items-center gap-2';
+        banner.innerHTML = hasIzin
+          ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Anda sudah mencatat <strong>Izin / Sakit</strong> hari ini.</span>'
+          : '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Presensi hari ini sudah lengkap (<strong>1x Masuk & 1x Pulang</strong>).</span>';
+        if (btnSubmit) {
+          btnSubmit.disabled = true;
+          btnSubmit.className = 'w-full py-3.5 px-4 bg-slate-300 text-slate-500 font-bold rounded-xl cursor-not-allowed flex items-center justify-center gap-2';
+          btnSubmit.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i> <span>Presensi Hari Ini Selesai</span>';
+        }
+      } else {
+        if (hasMasuk && !hasPulang) {
+          banner.className = 'mb-2.5 p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 font-medium flex items-center gap-2';
+          banner.innerHTML = '<i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Sudah <strong>Absen Masuk</strong> hari ini. Silakan lakukan <strong>Absen Pulang</strong> saat jam magang selesai.</span>';
+        } else {
+          banner.className = 'mb-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2';
+          banner.innerHTML = '<i data-lucide="calendar-check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Ketentuan: Maksimal <strong>1x Absen Masuk</strong> & <strong>1x Absen Pulang</strong> per hari.</span>';
+        }
+        if (btnSubmit) {
+          btnSubmit.disabled = false;
+          btnSubmit.className = 'w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 cursor-pointer';
+          btnSubmit.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> <span>Kirim Presensi</span>';
+        }
+      }
+      refreshIcons();
+    }
+
     function populateStudentProfile(student) {
       const initials = student.nama.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
       document.getElementById('student-avatar-initials').textContent = initials || 'SW';
@@ -1687,6 +1772,7 @@
       document.getElementById('student-dudi').textContent = student.dudi;
       document.getElementById('student-mentor').textContent = student.pembimbing || '-';
       retakeSelfie();
+      updateAttendanceFormLockState();
     }
 
     async function startCameraStream() {
@@ -1857,15 +1943,48 @@
 
     async function submitStudentAttendance(e) {
       e.preventDefault();
+      const student = appState.students.find(s => s.nisn === appState.session?.nisn);
+      if (!student) return;
+
+      const selectedRadio = document.querySelector('input[name="attendance-type"]:checked');
+      if (!selectedRadio || selectedRadio.disabled) {
+        showToast('Jenis presensi ini sudah tercatat atau terkunci untuk hari ini.', 'warning');
+        updateAttendanceFormLockState();
+        return;
+      }
+
+      const status = selectedRadio.value;
+      const { hasMasuk, hasPulang, hasIzin } = getStudentTodayAttendanceSummary(student.nisn);
+
+      // Validasi ketat 1x Masuk & 1x Pulang per hari di sisi klien
+      if (status === 'Masuk Magang' && (hasMasuk || hasIzin)) {
+        showToast('Anda sudah melakukan Absen Masuk hari ini (maksimal 1 kali per hari).', 'error');
+        updateAttendanceFormLockState();
+        return;
+      }
+      if (status === 'Pulang Magang') {
+        if (!hasMasuk) {
+          showToast('Anda harus melakukan Absen Masuk terlebih dahulu sebelum Absen Pulang.', 'error');
+          updateAttendanceFormLockState();
+          return;
+        }
+        if (hasPulang || hasIzin) {
+          showToast('Anda sudah melakukan Absen Pulang hari ini (maksimal 1 kali per hari).', 'error');
+          updateAttendanceFormLockState();
+          return;
+        }
+      }
+      if (status === 'Izin / Sakit' && (hasMasuk || hasPulang || hasIzin)) {
+        showToast('Presensi hari ini sudah tercatat, tidak dapat mengirim Izin/Sakit lagi.', 'error');
+        updateAttendanceFormLockState();
+        return;
+      }
+
       if (!appState.currentSelfieDataUrl) {
         showToast('Wajib mengambil foto selfie real-time terlebih dahulu!', 'error');
         return;
       }
 
-      const student = appState.students.find(s => s.nisn === appState.session?.nisn);
-      if (!student) return;
-
-      const status = document.querySelector('input[name="attendance-type"]:checked').value;
       const jurnal = document.getElementById('attendance-notes').value.trim();
 
       const newRecord = {
@@ -1887,26 +2006,27 @@
       btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>Menyimpan & Menyinkronkan...</span>';
       refreshIcons();
 
-      appState.attendance.unshift(newRecord);
-      saveToLocalStorage();
-
-      // Auto-sync ke Google Spreadsheet & Google Drive
+      // Auto-sync ke Google Spreadsheet & Google Drive dengan validasi duplikat server
       const syncRes = await autoSyncToSheets('submitAttendance', { record: newRecord });
-      if (syncRes && syncRes.photoUrl) {
-        const idx = appState.attendance.findIndex(a => a.id === newRecord.id);
-        if (idx !== -1) {
-          appState.attendance[idx].foto = syncRes.photoUrl;
-          saveToLocalStorage();
-        }
+      if (syncRes && syncRes.status === 'duplicate') {
+        btn.disabled = false;
+        updateAttendanceFormLockState();
+        showToast(syncRes.message || 'Presensi hari ini sudah tercatat di server.', 'error');
+        await pullFromGoogleSheets(true);
+        return;
       }
 
-      btn.disabled = false;
-      btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> <span>Kirim Presensi</span>';
-      refreshIcons();
+      if (syncRes && syncRes.photoUrl) {
+        newRecord.foto = syncRes.photoUrl;
+      }
+
+      appState.attendance.unshift(newRecord);
+      saveToLocalStorage();
 
       document.getElementById('attendance-notes').value = '';
       retakeSelfie();
       renderStudentHistory(student.nisn);
+      updateAttendanceFormLockState();
       showToast(`Presensi ${status} berhasil dicatat pada pukul ${newRecord.jam}!`, 'success');
     }
 
@@ -2503,6 +2623,44 @@ function processClientRequest(rawJson) {
     if (action === 'submitAttendance') {
       const sh = ss.getSheetByName(SHEETS.PRESENSI);
       const r = payload.record;
+
+      // Validasi server (LockService) agar siswa hanya bisa 1x Masuk & 1x Pulang per hari
+      const existingRows = sh.getDataRange().getValues();
+      const targetNisn = String(r.nisn).replace(/^'/, '').trim();
+      const targetDate = String(r.tanggal).trim();
+      let serverHasMasuk = false;
+      let serverHasPulang = false;
+      let serverHasIzin = false;
+
+      for (let i = 1; i < existingRows.length; i++) {
+        const rowDate = existingRows[i][1] instanceof Date
+          ? Utilities.formatDate(existingRows[i][1], 'Asia/Jakarta', 'yyyy-MM-dd')
+          : String(existingRows[i][1]).trim();
+        const rowNisn = String(existingRows[i][3]).replace(/^'/, '').trim();
+        const rowStatus = String(existingRows[i][7]).trim();
+
+        if (rowNisn === targetNisn && rowDate === targetDate) {
+          if (rowStatus === 'Masuk Magang') serverHasMasuk = true;
+          if (rowStatus === 'Pulang Magang') serverHasPulang = true;
+          if (rowStatus === 'Izin / Sakit') serverHasIzin = true;
+        }
+      }
+
+      if (r.status === 'Masuk Magang' && (serverHasMasuk || serverHasIzin)) {
+        return JSON.stringify({ status: 'duplicate', message: 'Ditolak: Anda sudah Absen Masuk hari ini (maksimal 1x/hari).' });
+      }
+      if (r.status === 'Pulang Magang') {
+        if (!serverHasMasuk) {
+          return JSON.stringify({ status: 'duplicate', message: 'Ditolak: Anda wajib Absen Masuk terlebih dahulu sebelum Absen Pulang.' });
+        }
+        if (serverHasPulang || serverHasIzin) {
+          return JSON.stringify({ status: 'duplicate', message: 'Ditolak: Anda sudah Absen Pulang hari ini (maksimal 1x/hari).' });
+        }
+      }
+      if (r.status === 'Izin / Sakit' && (serverHasMasuk || serverHasPulang || serverHasIzin)) {
+        return JSON.stringify({ status: 'duplicate', message: 'Ditolak: Presensi hari ini sudah tercatat.' });
+      }
+
       const photoUrl = saveSelfieToDrive(r.foto, r.nisn, r.tanggal + '_' + r.jam);
       sh.appendRow([
         r.id, r.tanggal, r.jam, "'" + r.nisn, r.nama, r.kelas, r.dudi, r.status, r.jurnal, r.koordinat, photoUrl
